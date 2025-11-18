@@ -25,8 +25,8 @@ let apikey1 = `ebd5e6bbdb060fd56b1a9c4034b3556e`
 let apikey2 = `14234ba86cd34c3a876d590f11c55f79`
 // let apikey3 = `ea570d9110cf3e3e9b53d8ed41131061`
 let show;
-btn.addEventListener("click", () => {
-  let city = input.value.toLowerCase().trim()
+function fetchingData(cityinput) {
+  let city = cityinput;
   let apicall1 = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apikey1}`
   fetch(apicall1)
     .then((res) => {
@@ -139,7 +139,14 @@ btn.addEventListener("click", () => {
       realfeel.innerText = "--";
       console.log(err);
     });
-
+}
+window.addEventListener("load", () => {
+    let defaultCity = "okara"; 
+    fetchingData(defaultCity.toLowerCase().trim());
+    input.value=defaultCity
+});
+btn.addEventListener("click", () => {
+  fetchingData(input.value.toLowerCase().trim())
 })
 
 
