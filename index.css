@@ -125,7 +125,15 @@ body{
     display: flex;
     gap: 5px;
 }
-
+.page-animate {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    opacity: 0;
+    transform: translateY(20px); 
+}
+.visible {
+    opacity: 1;
+    transform: translateY(0); 
+}
 
 
 @media(max-width:1270px){

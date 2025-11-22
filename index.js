@@ -148,8 +148,24 @@ window.addEventListener("load", () => {
 btn.addEventListener("click", () => {
   fetchingData(input.value.toLowerCase().trim())
 })
+input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        fetchingData(input.value.toLowerCase().trim());
+    }
+});
 
 
+function checkElementVisibility() {
+    let elements = document.querySelector('.page-animate');
+        let elementPosition = elements.getBoundingClientRect().top;
+        let screenHeight = window.innerHeight;
+        let triggerPoint = screenHeight * 0.8;
+        if (elementPosition < triggerPoint) {
+            elements.classList.add('visible');
+        }
+}
 
+window.addEventListener('scroll', checkElementVisibility);
+checkElementVisibility();
 
 
